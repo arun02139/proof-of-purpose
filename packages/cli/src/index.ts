@@ -162,7 +162,7 @@ function writeAndStamp(bundle: EvalBundle): string {
   writeFileSync(bundlePath, JSON.stringify(bundle, null, 2));
   console.log(`  Bundle written → ${bundlePath}`);
 
-  // Stamp with OpenTimestamps (best-effort — skip if ots not available)
+  // Stamp with OpenTimestamps (best-effort – skip if ots not available)
   try {
     execSync(`ots stamp ${bundlePath}`, { stdio: "pipe" });
     console.log(`  OTS proof created → ${bundlePath}.ots`);
@@ -183,7 +183,7 @@ async function main() {
   const constitutionFile =
     process.argv[2] ?? resolve(CONSTITUTIONS_DIR, "anthropic-claude.yaml");
 
-  console.log("Proof of Purpose — CLI Eval Pipeline");
+  console.log("Proof of Purpose – CLI Eval Pipeline");
   console.log("====================================\n");
 
   // 1. Load constitution

@@ -27,7 +27,7 @@ export interface Constitution {
 }
 
 // ---------------------------------------------------------------------------
-// Eval Bundle — produced by the CLI, consumed by the dashboard
+// Eval Bundle – produced by the CLI, consumed by the dashboard
 // ---------------------------------------------------------------------------
 
 export interface EvalResult {
@@ -63,7 +63,7 @@ export interface EvalBundle {
 }
 
 // ---------------------------------------------------------------------------
-// Auditor submission — produced by the dashboard, anchored on Bitcoin
+// Auditor submission – produced by the dashboard, anchored on Bitcoin
 // ---------------------------------------------------------------------------
 
 export interface AuditorSubmission {
@@ -76,7 +76,7 @@ export interface AuditorSubmission {
 }
 
 // ---------------------------------------------------------------------------
-// Submission — recorded via the server API
+// Submission – recorded via the server API
 // ---------------------------------------------------------------------------
 
 export interface Submission {

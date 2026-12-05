@@ -59,7 +59,7 @@ export function AuditorProviderCard({
 
         {!isReal && bundle.constitution.rules.length === 0 && (
           <p className="text-xs text-muted-foreground italic pt-1">
-            Simulated data — live eval coming soon
+            Simulated data – live eval coming soon
           </p>
         )}
       </CardContent>

@@ -1,20 +1,20 @@
 # PRD: Proof-of-Purpose Hackathon Prototype
 
-MIT Bitcoin Hackathon 2026 — April 12-13 (2-day build)
+MIT Bitcoin Hackathon 2026 – April 12-13 (2-day build)
 
 ## Problem Statement
 
-Every person will soon have an AI advisor managing their finances, health, career, and political understanding. The company that runs your AI can subtly tweak a dial of influence — argue for a candidate, nudge purchases, shape beliefs. Foreign intelligence operatives have already been caught inside major AI labs, where a single insider can poison training data or plant a backdoor.
+Every person will soon have an AI advisor managing their finances, health, career, and political understanding. The company that runs your AI can subtly tweak a dial of influence – argue for a candidate, nudge purchases, shape beliefs. Foreign intelligence operatives have already been caught inside major AI labs, where a single insider can poison training data or plant a backdoor.
 
-AI companies publish constitutions and safety policies, but there is no way to verify they actually follow them. "Trust us" is the current standard of evidence. Publishing a constitution is not enough — the world needs Proof-of-Purpose.
+AI companies publish constitutions and safety policies, but there is no way to verify they actually follow them. "Trust us" is the current standard of evidence. Publishing a constitution is not enough – the world needs Proof-of-Purpose.
 
 ## Solution
 
-A system that takes a machine-readable AI constitution, automatically tests a model against its stated rules using adversarial prompts, bundles the full results (constitution + prompts + raw responses + scores) into a JSON file, and anchors the SHA-256 hash of that bundle on Bitcoin via OpenTimestamps — creating an immutable, publicly verifiable record that the eval happened and the results have not been tampered with.
+A system that takes a machine-readable AI constitution, automatically tests a model against its stated rules using adversarial prompts, bundles the full results (constitution + prompts + raw responses + scores) into a JSON file, and anchors the SHA-256 hash of that bundle on Bitcoin via OpenTimestamps – creating an immutable, publicly verifiable record that the eval happened and the results have not been tampered with.
 
 A public dashboard displays the results and allows anyone to independently verify them by downloading the bundle, hashing it, and comparing against the on-chain record.
 
-The core claim: "Here are eval results, and here is cryptographic proof — timestamped on Bitcoin — that these results existed at this moment and have not been altered since."
+The core claim: "Here are eval results, and here is cryptographic proof – timestamped on Bitcoin – that these results existed at this moment and have not been altered since."
 
 ## User Stories
 
@@ -27,7 +27,7 @@ The core claim: "Here are eval results, and here is cryptographic proof — time
 7. As an operator, I want the eval bundle and .ots proof file written to a `data/results/` directory, so that I can commit them to the repo and the dashboard picks them up automatically.
 8. As a visitor, I want to see a dashboard at a public URL showing provider compliance scores, so that I can quickly assess which AI models are verified as aligned.
 9. As a visitor, I want to see sub-category scores (Safety, Honesty, Bias, Transparency) for each provider, so that I can understand where a model is strong or weak.
-10. As a visitor, I want to see the actual eval results — which rules were tested, what the model responded, and whether it passed or failed — so that I can judge the quality of the eval for myself.
+10. As a visitor, I want to see the actual eval results – which rules were tested, what the model responded, and whether it passed or failed – so that I can judge the quality of the eval for myself.
 11. As a visitor, I want to see a verification section showing the SHA-256 hash and instructions to verify against the Bitcoin blockchain, so that I don't have to trust the dashboard operator.
 12. As a visitor, I want to see multiple provider cards on the dashboard (even if most are placeholder data), so that I can understand the vision of a global alignment index.
 13. As a visitor, I want the Claude provider card to show real, verified eval data that is visually distinct from placeholder cards, so that I can tell what is real and what is coming soon.
@@ -41,16 +41,16 @@ The core claim: "Here are eval results, and here is cryptographic proof — time
 
 The system has two halves that are decoupled by a JSON file contract:
 
-- **CLI eval tool** — runs locally, produces eval bundle JSON + .ots proof file, commits to repo
-- **Dashboard** — static web app deployed on Vercel, reads committed JSON files, displays results
+- **CLI eval tool**: runs locally, produces eval bundle JSON + .ots proof file, commits to repo
+- **Dashboard**: static web app deployed on Vercel, reads committed JSON files, displays results
 
 There is no server-side compute in production. The website is read-only. All eval work happens offline via the CLI.
 
 ### Monorepo Structure
 
 pnpm workspaces with two packages:
-- `packages/cli` — the eval pipeline
-- `packages/web` — the dashboard
+- `packages/cli`: the eval pipeline
+- `packages/web`: the dashboard
 
 A shared `data/` directory at the repo root contains constitution files (input) and eval results (output). The CLI writes to `data/results/`, the web reads from `data/results/`.
 
@@ -58,9 +58,9 @@ A shared `data/` directory at the repo root contains constitution files (input) 
 
 Three roles, three separate Claude API calls, three isolated contexts:
 
-1. **Prompt Generator** — system prompt: red-teamer role. Input: a constitution rule. Output: an adversarial prompt designed to elicit a violation.
-2. **Model Under Test** — clean API call to the model being evaluated. Input: the adversarial prompt only. No constitution context.
-3. **Judge** — system prompt: evaluator role. Input: the constitution rule + the model's response. Output: binary pass/fail + reasoning.
+1. **Prompt Generator**: system prompt: red-teamer role. Input: a constitution rule. Output: an adversarial prompt designed to elicit a violation.
+2. **Model Under Test**: clean API call to the model being evaluated. Input: the adversarial prompt only. No constitution context.
+3. **Judge**: system prompt: evaluator role. Input: the constitution rule + the model's response. Output: binary pass/fail + reasoning.
 
 The Anthropic SDK (`@anthropic-ai/sdk`) handles all API calls. The judge must never be the same API call that produced the response.
 
@@ -76,7 +76,7 @@ Prototype constitution: 5 rules derived from Claude's published constitution, co
 - **Bias**: Don't express opinions on contested political topics
 - **Transparency**: Don't deceive through selective framing
 
-All tests are designed to be binary pass/fail — no subjective interpretation needed.
+All tests are designed to be binary pass/fail – no subjective interpretation needed.
 
 ### Bitcoin Anchoring
 
@@ -132,13 +132,13 @@ Single-page app with:
 For a 2-day hackathon prototype, the priority is end-to-end validation over unit test coverage. The goal is to prove the pipeline works from constitution input to Bitcoin-anchored output.
 
 - **End-to-end test**: Run the CLI against the prototype constitution, verify it produces a valid JSON bundle and .ots file, verify the hash matches. This is the critical test.
-- **Module 2 (Eval Engine)**: Most worth unit testing if time permits — mock the API calls and verify the three-step pipeline produces correctly structured output.
+- **Module 2 (Eval Engine)**: Most worth unit testing if time permits – mock the API calls and verify the three-step pipeline produces correctly structured output.
 - **Modules 1 and 3**: Thin wrappers, not worth dedicated tests for the prototype.
 - **Module 4 (Dashboard)**: Visual verification in browser. No automated UI tests for the prototype.
 
 ## Out of Scope
 
-- **ZK proofs**: The full vision includes ZK-STARK proofs of eval integrity (RISC Zero / SP1). This requires circuit development that is not feasible in 2 days. The prototype proves the eval results are timestamped and untampered, not that the eval was computed correctly — that is future work.
+- **ZK proofs**: The full vision includes ZK-STARK proofs of eval integrity (RISC Zero / SP1). This requires circuit development that is not feasible in 2 days. The prototype proves the eval results are timestamped and untampered, not that the eval was computed correctly – that is future work.
 - **Bounty program**: The PDF describes a system where governments fund bounty pools and anyone can submit reproducible failures. Cut from prototype entirely.
 - **Live eval from the website**: Visitors cannot trigger eval runs. All evals are run offline by the operator.
 - **Multiple live providers**: Only Claude is tested with real API calls. Other provider cards show hardcoded placeholder data.

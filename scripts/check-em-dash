@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# Fail when any tracked file holds an em dash (U+2014).
+#
+# Prints each hit as path:line:text and exits 1; exits 0 when clean.
+# Run from anywhere inside the repo: ./scripts/check-em-dash
+#
+# To skip vendored paths, add git pathspecs to EXCLUDE, e.g.
+#   EXCLUDE=(':(exclude)vendor/**')
+#
+# In a repo that rides a hub, hub text is skipped and only our own text is
+# checked:
+# - The hub lists the paths it owns in the `exports` array of
+#   .github/deltas.hub.toml. Those paths, and that file, are excluded, as
+#   literal paths (no globs). Entries starting with `:` (negations such as
+#   `:!path`, or other pathspec magic) are ignored, since a pathspec cannot
+#   re-include a path; those paths stay unchecked unless listed below.
+# - Our registry, .github/deltas.toml (role "rider"), is excluded as well: the
+#   ride tooling writes it, and its checks quote hub text byte for byte.
+# - Files our registry records as kind "add" (not in the hub tree) or
+#   "replace" (rewritten whole) are ours even inside an exported path, such as
+#   our own .github/workflows/check.yml, so a second pass checks them. Files
+#   of kind "edit" mix hub and our text and stay unchecked.
+# Reading the registries needs python3 3.11+ (tomllib). If it is missing or a
+# registry cannot be read, every tracked file is checked, hub text included.
+set -euo pipefail
+
+EXCLUDE=(':(exclude)data/**')
+OURS=()
+
+# Built from bytes so this file never holds the character itself, and so it
+# works on macOS's bash 3.2, which lacks $'\u....'.
+dash=$(printf '\342\200\224')
+
+cd "$(git rev-parse --show-toplevel)"
+
+hub_toml=.github/deltas.hub.toml
+rider_toml=.github/deltas.toml
+if [[ -f $hub_toml ]]; then
+  # Prints "x <path>" per path to exclude and "o <path>" per file of ours.
+  if paths=$(python3 -I -c '
+import os, sys, tomllib
+
+def load(path):
+    with open(path, "rb") as f:
+        return tomllib.load(f)
+
+def strings(value, what):
+    if not isinstance(value, list) or not all(isinstance(p, str) for p in value):
+        sys.exit(what + " is not a list of strings")
+    return value
+
+def exported(path, exports):
+    return any(path == e or path.startswith(e.rstrip("/") + "/") for e in exports)
+
+def main(hub, rider):
+    exports = [p for p in strings(load(hub).get("exports", []), "exports") if not p.startswith(":")]
+    print("x " + hub)
+    for p in exports:
+        print("x " + p)
+    if not os.path.isfile(rider):
+        return
+    reg = load(rider)
+    if reg.get("role") != "rider":
+        return
+    print("x " + rider)
+    for d in reg.get("delta", []):
+        for f in d.get("file", []):
+            path = f.get("path")
+            # Pass 1 already checks a file of ours outside the exports.
+            if f.get("kind") in ("add", "replace") and isinstance(path, str) and exported(path, exports):
+                print("o " + path)
+
+try:
+    main(sys.argv[1], sys.argv[2])
+except (OSError, ValueError, TypeError, AttributeError) as e:
+    sys.exit(f"{type(e).__name__}: {e}")
+' "$hub_toml" "$rider_toml"); then
+    while IFS= read -r line; do
+      case $line in
+        "x "*) EXCLUDE+=(":(exclude,literal)${line#x }") ;;
+        "o "*) OURS+=(":(literal)${line#o }") ;;
+      esac
+    done <<<"$paths"
+  else
+    echo "check-em-dash: could not read $hub_toml or $rider_toml (python3 3.11+ and valid TOML needed; see above); checking hub paths too" >&2
+  fi
+fi
+
+status=0
+git grep -n -I -F -e "$dash" -- . ${EXCLUDE[@]+"${EXCLUDE[@]}"} || status=$?
+
+# With no pathspec, git grep searches the whole tree, so run only when there
+# is a file of ours to check.
+ours_status=1
+if [[ ${#OURS[@]} -gt 0 ]]; then
+  ours_status=0
+  git grep -n -I -F -e "$dash" -- "${OURS[@]}" || ours_status=$?
+fi
+
+if [[ $status -gt 1 || $ours_status -gt 1 ]]; then
+  echo "check-em-dash: git grep failed (exit $status, $ours_status)" >&2
+  exit 2
+fi
+if [[ $status -eq 0 || $ours_status -eq 0 ]]; then
+  echo "check-em-dash: em dash (U+2014) found above; rewrite with a comma, colon, period, parentheses or a spaced en dash." >&2
+  exit 1
+fi
+echo "check-em-dash: clean"

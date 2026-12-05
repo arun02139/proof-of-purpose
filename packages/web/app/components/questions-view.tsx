@@ -201,7 +201,7 @@ function PromptCard({ prompt, submission, isAuditor, onSubmit }: PromptCardProps
               <div className="flex items-center gap-1 text-xs text-amber-600">
                 <Clock className="h-3 w-3" />
                 <span>
-                  Pending anchor — awaiting Bitcoin confirmation
+                  Pending anchor – awaiting Bitcoin confirmation
                 </span>
               </div>
             )
