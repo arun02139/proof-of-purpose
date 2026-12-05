@@ -19,7 +19,7 @@ Confidence that FlashProve is what the owner heard of: high (name match, Anthrop
 | Item | Finding | Source |
 |---|---|---|
 | Name | FlashProve | [S1][S2] |
-| Publisher | Anthropic, Frontier Red Team. Authors: Roy Rinberg and Alex Allain (Anthropic), with Alessandro Chiesa, Miranda Christ, Rahul Dalal, Giacomo Fenzi, Ben Mayer, Guy Weissenberg (EPFL, MIT, fellows programs) | [S1] |
+| Publisher | Anthropic, Frontier Red Team. Authors: Roy Rinberg and Alex Allain (Anthropic), with Alessandro Chiesa, Miranda Christ, Rahul Dalal, Giacomo Fenzi, Ben Mayer, Guy Weissenberg (EPFL, MIT, StarkWare, RESI, Succinct, fellows programs) | [S1] |
 | Date | Post "Progress on provable inference for large language models", 2026-11-02. GitHub repo created 2026-10-30, last push the same day | [S1][S2] |
 | Status | Research prototype. Repo description: "A research prototype for zero-knowledge proofs of AI inference. Not maintained." README: "Version 0.16.0 · A research artifact: not maintained, not accepting contributions. · Apache 2.0". The post calls it "intermediate progress, and not a completed research agenda" | [S1][S2] |
 | Not a product | No API feature. The Claude Platform release notes have no entry for signed or proven responses (search of the notes, excerpts only; see Open questions) | [S6] |
@@ -30,7 +30,7 @@ Confidence that FlashProve is what the owner heard of: high (name match, Anthrop
 - **Statement.** "The committed model produces these output tokens when evaluated" [S1]. The provider first publishes a commitment to its weights (a 64-hex-digit commitment ID), then for each reply produces a proof. Anyone holding the commitment, the prompt and the reply can check it on a CPU without the weights [S1][S2].
 - **Verifier.** Any third party: a client, auditor or regulator. The post names independent evaluators and auditors as intended users [S1].
 - **What is hidden.** Weights, intermediate values, and which experts ran. The architecture is not hidden [S1].
-- **What the verifier must see.** The full prompt and reply as token IDs. A proof "covers token IDs, not text" and "names no client or time" [S3][S4].
+- **What the verifier must see.** The full prompt and reply as token IDs. A proof "covers token IDs, not text" and "names no client or time" [S3].
 
 ### Cryptography and trust assumptions
 
@@ -40,10 +40,10 @@ Confidence that FlashProve is what the owner heard of: high (name match, Anthrop
 
 ### Limits that matter
 
-- **Integer model, greedy decoding.** The proof is about a quantized fixed-point model picking the top token. In one measurement the integer model's top token differed from the floating-point model's at 6.81% of positions [S3]. Sampled (temperature above 0) replies are outside exact match.
+- **Integer model, greedy decoding.** The proof is about a quantized fixed-point model picking the top token. In one measurement the integer model's top token differed from the floating-point model's at 6.81% of positions (measured with a Python implementation of the integer model, not the prover itself) [S3]. Sampled (temperature above 0) replies are outside exact match.
 - **The looser "clipped-gap" policy is weak.** It is the policy real serving is expected to use, yet "`WITHIN LIMITS` does not say the reply is the model's"; in one test 28 of 32 replies with a token swapped still passed. The project's advice: "if you cannot assess them, accept only exact match" [S3].
 - **Context limit** of 1,024 tokens [S1].
-- **Cost.** About 72x GPU overhead per GPU versus vLLM for a batch of 24 (about 94x at the highest load tested), about 110 tokens/second proving on one H100, proofs about 19 MB per 1,024-token request, verification 17 to 21 seconds on CPU, a one-off commitment phase of about 39 minutes [S1].
+- **Cost.** Proving takes about 72 times as long as vLLM serving for the same 24 requests (about 94 times at the highest load tested), about 110 tokens/second proving on one H100, proofs about 19 MB per 1,024-token request, verification 17 to 21 seconds on CPU, a one-off commitment phase of about 39 minutes [S1].
 - **Post-hoc.** Replies leave before proofs exist; proofs are made in batches afterwards [S1][S4].
 - **Only one model tested:** Llama 4 Maverick (400B parameters) in a third-party 4-bit conversion [S1].
 
@@ -76,8 +76,8 @@ Confidence that FlashProve is what the owner heard of: high (name match, Anthrop
 | PoP component | Today | With FlashProve-style proofs |
 |---|---|---|
 | `packages/shared/src/types.ts`, `EvalResult.fake_signature` and `AuditorSubmission.signature` | A fake string | Replace with an inference-proof reference: `commitment_id`, proof hash (the 19 MB proof itself stays off-chain), acceptance policy (`exact-match` only), covered token range, verifier version |
-| `packages/shared/src/types.ts`, `Constitution` | `provider`, `model` (a name) | Add `weight_commitment_id` plus the three public config files' hashes. This is the strongest fit: FlashProve says the commitment must come from a trusted, server-independent place, and PoP already anchors the constitution hash on Bitcoin. Anchoring the commitment next to the constitution binds "these rules" to "these weights" |
-| `packages/cli/src/index.ts` (the fake-signature step, about line 86, and the API call at `max_tokens: 1024`) | Calls the Claude API, attaches fake signature | Call a proving endpoint, fetch the proof, run `cp_verify` or `check_proof.py` locally, record the result |
+| `packages/shared/src/types.ts`, `Constitution` | `provider`, `model` (a name) | Add `weight_commitment_id` plus the three public config files' hashes. This is the strongest fit: FlashProve says the commitment must come from a trusted, server-independent place, and PoP's design anchors the constitution hash on Bitcoin (PoP.md step 1; the prototype anchors submissions only). Anchoring the commitment next to the constitution binds "these rules" to "these weights" |
+| `packages/cli/src/index.ts` (the fake-signature step and the API call at `max_tokens: 1024`) | Calls the Claude API, attaches fake signature | Call a proving endpoint, fetch the proof, run `cp_verify` or `check_proof.py` locally, record the result |
 | `packages/server/src/app.ts`, `POST /api/submissions` | Accepts `question_id`, `answer`, `hash`; trusts the auditor's answer | Accept a proof (or its hash plus a URL) and refuse or flag submissions without an accepted proof. Note the Worker cannot run `cp_verify` (a native C++ binary, 17 to 21 s, 19 MB input), so verification would need a separate verifier service or stay client-side with the proof hash anchored |
 | `packages/server/src/anchoring.ts`, `ots.ts` | Stamps the submission JSON | Unchanged. Include the proof hash and commitment ID in the stamped body. Useful, since a FlashProve proof "names no client or time" and OpenTimestamps supplies the time |
 | `packages/server/migrations/0001_submissions.sql` | `body`, `ots` | Add columns or body fields for proof hash, commitment ID, verify status |
@@ -93,9 +93,9 @@ Points in favour:
 
 ### Reasons it may not fit
 
-1. **No Claude.** PoP's constitution targets Claude through the production API. There is no Claude commitment, no proving endpoint, and no stated plan. A PoP build on FlashProve today audits Llama 4 Maverick on your own hardware, where you are both provider and auditor, which proves the plumbing and nothing about any company [S1][S2].
+1. **No Claude.** PoP's constitution targets Claude through the production API. There is no Claude commitment, no proving endpoint, and no stated plan. A PoP build on FlashProve today audits Llama 4 Maverick on your own hardware, where you are both provider and auditor, which proves the plumbing and nothing about any provider [S1][S2].
 2. **It proves a different model from the one served.** The proof is about a quantized integer model; normal serving runs the floating-point model, with a measured 6.81% top-token disagreement. A provider could fail a rule in production and pass on the integer model, or the reverse. Yes/No answers with close logits are exactly where this bites [S3][S4].
-3. **It does not solve differential routing.** Replies are sent first and proved later, on request. A provider can serve the committed model only for requests that ask for proofs, and something else to ordinary users. A proof says nothing about other traffic. PoP's "audit traffic is routed differently" gap stays open; only proving all traffic, or unpredictable sampling by a regulator, would close it [S1][S4].
+3. **It does not solve differential routing.** Replies are sent first and proved later, on request. A provider can serve the committed model only for requests that ask for proofs, and something else to ordinary users. A proof says nothing about other traffic. PoP.md step 3 asserts that a provider cannot route audit queries differently, and open question 11 (anti-gaming) doubts it; that gap stays open: only proving all traffic, or unpredictable sampling by a regulator, would close it [S1][S4].
 4. **The commitment proves "same weights", not "this is model X".** A provider can commit to any weights. PoP's Bitcoin anchor fixes which commitment is meant, but nothing shows the committed weights are the flagship model. That needs a separate trust step.
 5. **Provider cooperation is still required,** as with signing. The cost asked of the provider goes from a cheap signature to roughly 70x to 95x GPU time per proven request. The "signing becomes table stakes" argument in `prd/pop-v1.md` is harder to make at that price, though proving only audited single tokens keeps the absolute cost small.
 6. **Sampling and system prompts.** Production chat uses sampling and often a hidden system prompt. Exact match needs greedy decoding and (inferred) a fully disclosed prompt. PoP would have to define audits as "greedy, no hidden prompt", which is not "the normal production API" that PoP.md promises.
