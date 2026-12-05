@@ -101,6 +101,8 @@ load-bearing and were both got wrong first time round:
   cited in: packages/server/src/anchoring.ts
 - <https://a.pool.opentimestamps.org>
   cited in: packages/server/src/anchoring.ts, packages/server/test/fixtures.ts
+- <https://arxiv.org/abs/2611.33741>
+  cited in: research/anthropic-flash-proof.md
 - <https://bob.btc.calendar.opentimestamps.org>
   cited in: packages/server/src/ots.test.ts, packages/server/test/fixtures.ts
 - <https://b.pool.opentimestamps.org>
@@ -113,6 +115,18 @@ load-bearing and were both got wrong first time round:
   cited in: packages/server/src/app.test.ts
 - <https://finney.calendar.eternitywall.com>
   cited in: packages/server/src/ots.test.ts, packages/server/test/fixtures.ts
+- <https://github.com/anthropics/FlashProve/blob/main/guide/known-limits.md>
+  cited in: research/anthropic-flash-proof.md
+- <https://github.com/anthropics/FlashProve/blob/main/guide/what-is-proved.md>
+  cited in: research/anthropic-flash-proof.md
+- <https://github.com/anthropics/FlashProve/blob/main/integrations/LIMITS.md>
+  cited in: research/anthropic-flash-proof.md
+- <https://github.com/anthropics/FlashProve/blob/main/integrations/README.md>
+  cited in: research/anthropic-flash-proof.md
+- <https://github.com/anthropics/FlashProve/blob/main/paper/paper.pdf>
+  cited in: research/anthropic-flash-proof.md
+- <https://github.com/anthropics/FlashProve>
+  cited in: research/anthropic-flash-proof.md
 - <https://mempool.space/mempool-block/0>
   cited in: packages/web/app/components/questions-view.tsx
 - <https://nodejs.org/>
@@ -123,6 +137,8 @@ load-bearing and were both got wrong first time round:
   cited in: README.md
 - <https://pipx.pypa.io/>
   cited in: README.md
+- <https://platform.claude.com/docs/en/release-notes/overview>
+  cited in: research/anthropic-flash-proof.md
 - <https://pnpm.io/>
   cited in: README.md
 - <https://proof-of-purpose.arun02139.workers.dev/api/submissions>
@@ -131,5 +147,15 @@ load-bearing and were both got wrong first time round:
   cited in: CLAUDE.md, README.md
 - <https://www.anthropic.com/constitution>
   cited in: packages/web/app/components/model-view.tsx
+- <https://www.anthropic.com/document/flashprove-technical-report>
+  cited in: research/anthropic-flash-proof.md
 - <https://www.anthropic.com/research/claudes-constitution>
   cited in: README.md
+- <https://www.anthropic.com/research/confidential-inference-trusted-vms>
+  cited in: research/anthropic-flash-proof.md
+- <https://www.anthropic.com/research/provable-inference>
+  cited in: research/anthropic-flash-proof.md
+- <https://www.anthropic.com/responsible-scaling-policy/roadmap>
+  cited in: research/anthropic-flash-proof.md
+- <https://www.anthropic.com/responsible-scaling-policy/updates>
+  cited in: research/anthropic-flash-proof.md
