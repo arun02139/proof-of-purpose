@@ -45,11 +45,11 @@
 >
 > **Dev:** "And when they paste the answer and **Hash** into the dashboard and hit submit?"
 >
-> **Domain expert:** "The server creates a **Submission**, computes the **Verdict** — pass or fail based on the first word matching the expected answer — and then calls OpenTimestamps to create an **Anchor**."
+> **Domain expert:** "The server creates a **Submission**, computes the **Verdict** – pass or fail based on the first word matching the expected answer – and then calls OpenTimestamps to create an **Anchor**."
 >
 > **Dev:** "What if OpenTimestamps is down?"
 >
-> **Domain expert:** "The **Submission** and **Verdict** still exist. The **Anchor** is just absent — the dashboard shows 'pending' instead of a mempool.space link. It doesn't block anything."
+> **Domain expert:** "The **Submission** and **Verdict** still exist. The **Anchor** is just absent – the dashboard shows 'pending' instead of a mempool.space link. It doesn't block anything."
 >
 > **Dev:** "And the **Compliance Score** on the provider card?"
 >
@@ -59,4 +59,4 @@
 
 - **"hash"** is used in two contexts: (1) the client-side **Hash** that an **Auditor** submits alongside an answer, and (2) the SHA-256 digest of the **Submission** JSON bytes that get stamped by OpenTimestamps. In the current prototype both happen to be SHA-256, but they serve different purposes. For the hackathon this overload is acceptable; if the signing mechanism becomes real, these should be distinguished.
 - **"eval bundle"** still appears in the CLI codebase (`buildBundle`, `EvalBundle` type, `*-eval-bundle.json` filenames). In the live deployed system the concept is replaced by per-prompt **Submissions**. The CLI remains functional for local use but its terminology is legacy.
-- **"question" vs "prompt"** — both appear in conversation and UI copy. **Prompt** is canonical in the domain model and code; "question" is acceptable in user-facing dashboard text.
+- **"question" vs "prompt"**: both appear in conversation and UI copy. **Prompt** is canonical in the domain model and code; "question" is acceptable in user-facing dashboard text.

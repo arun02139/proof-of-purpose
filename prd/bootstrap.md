@@ -1,12 +1,12 @@
-# PRD: Bootstrap — Monorepo Infrastructure
+# PRD: Bootstrap (Monorepo Infrastructure)
 
 ## Problem Statement
 
-Before any domain-specific logic can be built, the repository needs a working monorepo with the chosen tech stack wired up end-to-end. Currently the repo contains only documentation, a few scripts, and an example JSON file — there is no runnable code, no package manager configuration, and no dev server.
+Before any domain-specific logic can be built, the repository needs a working monorepo with the chosen tech stack wired up end-to-end. Currently the repo contains only documentation, a few scripts, and an example JSON file – there is no runnable code, no package manager configuration, and no dev server.
 
 ## Solution
 
-Set up a pnpm workspace monorepo with two packages (CLI and web dashboard), install all foundational dependencies, and verify the stack works end-to-end by running a local dev server that renders a placeholder page in the browser. No domain logic — just the blank canvas with all tools ready.
+Set up a pnpm workspace monorepo with two packages (CLI and web dashboard), install all foundational dependencies, and verify the stack works end-to-end by running a local dev server that renders a placeholder page in the browser. No domain logic – just the blank canvas with all tools ready.
 
 ## User Stories
 
@@ -29,7 +29,7 @@ proof-of-purpose/
 ├── packages/
 │   ├── cli/                  # Eval pipeline (future)
 │   │   ├── src/
-│   │   │   └── index.ts      # Entry point — placeholder only
+│   │   │   └── index.ts      # Entry point – placeholder only
 │   │   ├── package.json
 │   │   └── tsconfig.json
 │   └── web/                  # Dashboard
@@ -62,12 +62,12 @@ proof-of-purpose/
 | AI SDK | @anthropic-ai/sdk | Latest stable (CLI package only) |
 | Web framework | React Router v7 + Vite | Latest stable |
 | UI | Tailwind CSS 4 + shadcn/ui | Tailwind v4, latest shadcn |
-| Deployment | Vercel (static) | Not configured in bootstrap — future |
+| Deployment | Vercel (static) | Not configured in bootstrap – future |
 | Bitcoin | OpenTimestamps CLI | System dependency, not npm |
 
 ### Tailwind CSS 4 Setup
 
-No `tailwind.config.js` — Tailwind v4 configures entirely in CSS via `@import "tailwindcss"` and `@theme` directives in `app/app.css`. Uses the `@tailwindcss/vite` plugin (not PostCSS).
+No `tailwind.config.js` – Tailwind v4 configures entirely in CSS via `@import "tailwindcss"` and `@theme` directives in `app/app.css`. Uses the `@tailwindcss/vite` plugin (not PostCSS).
 
 ### shadcn/ui Setup
 
@@ -75,7 +75,7 @@ Requires `components.json` in the web package root (style: `"new-york"`, `rsc: f
 
 ### React Router v7 Static Mode
 
-`react-router.config.ts` with `ssr: false`. The dashboard is a client-rendered SPA — no server-side rendering, no loaders, no actions. Produces `index.html` + JS bundles for static hosting.
+`react-router.config.ts` with `ssr: false`. The dashboard is a client-rendered SPA – no server-side rendering, no loaders, no actions. Produces `index.html` + JS bundles for static hosting.
 
 ### Vite Plugins
 

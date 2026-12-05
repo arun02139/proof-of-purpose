@@ -46,7 +46,7 @@ export function ModelView({
         <ExternalLink className="h-3 w-3" />
       </a>
 
-      {/* Tree — zigzag layout with angled branches */}
+      {/* Tree – zigzag layout with angled branches */}
       <div className="mt-6 w-full max-w-md relative" style={{ height: "380px" }}>
         <svg
           viewBox="0 0 400 380"
@@ -64,7 +64,7 @@ export function ModelView({
             className="text-border"
           />
 
-          {/* Angled branches — each angles upward from trunk to leaf node */}
+          {/* Angled branches – each angles upward from trunk to leaf node */}
           {[
             { tx: 200, ty: 80, nx: 80, ny: 45 },
             { tx: 200, ty: 160, nx: 320, ny: 125 },

@@ -107,7 +107,7 @@ describe("judge", () => {
 });
 
 // ---------------------------------------------------------------------------
-// buildBundle — mock eval results, verify bundle shape
+// buildBundle – mock eval results, verify bundle shape
 // ---------------------------------------------------------------------------
 
 describe("buildBundle", () => {

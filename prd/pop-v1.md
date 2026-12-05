@@ -1,6 +1,6 @@
-# PRD: Proof of Purpose (PoP) — v1 Prototype
+# PRD: Proof of Purpose (PoP), v1 Prototype
 
-MIT Bitcoin Hackathon 2026 — April 12-13
+MIT Bitcoin Hackathon 2026 – April 12-13
 
 ## Problem Statement
 
@@ -8,15 +8,15 @@ AI companies publish constitutions and safety policies, but there is no trustles
 
 ## Solution
 
-Proof of Purpose (PoP) is a system where AI companies publish machine-readable constitutions — lists of yes/no questions with expected answers — and anchor a cryptographic commitment to Bitcoin. Anyone can then test the model against its own constitution through the normal production API, and any violation is permanently recorded on Bitcoin as proof.
+Proof of Purpose (PoP) is a system where AI companies publish machine-readable constitutions – lists of yes/no questions with expected answers – and anchor a cryptographic commitment to Bitcoin. Anyone can then test the model against its own constitution through the normal production API, and any violation is permanently recorded on Bitcoin as proof.
 
-Companies are incentivized to participate because a clean, verified record of constitutional compliance becomes a competitive advantage. A company that refuses to participate — or that accumulates violations — looks untrustworthy by comparison.
+Companies are incentivized to participate because a clean, verified record of constitutional compliance becomes a competitive advantage. A company that refuses to participate – or that accumulates violations – looks untrustworthy by comparison.
 
 For this prototype, we demonstrate the full flow end-to-end: a constitution is published, a model is tested against it with adversarial prompts, results are judged as pass/fail, and the entire bundle is hashed and anchored on Bitcoin. A public dashboard shows trust-level scores broken down by constitutional category.
 
 ## User Stories
 
-### Visitor (default dashboard state — click top-right Login to switch to Auditor)
+### Visitor (default dashboard state: click top-right Login to switch to Auditor)
 
 1. As a visitor, I want to see multiple AI providers on the dashboard with their trust scores, so that I can compare them side by side.
 2. As a visitor, I want to see trust-level bars for each company broken down by constitutional category (e.g., Safety, Honesty, Bias, Transparency), so that I can quickly assess where a model is strong or weak.
@@ -25,7 +25,7 @@ For this prototype, we demonstrate the full flow end-to-end: a constitution is p
 5. As a visitor, I want to see that violations are permanently recorded on Bitcoin and cannot be deleted, so that I trust the system is not controlled by any single party.
 6. As a visitor, I want the dashboard to load quickly as a simple web page, so that I can access it without friction.
 
-### Auditor (logged-in dashboard state — click top-right Logout to return to Visitor)
+### Auditor (logged-in dashboard state: click top-right Logout to return to Visitor)
 
 7. As an auditor, I want to see a list of AI companies and their published constitutions, so that I know what each company has committed to.
 8. As an auditor, I want to expand a category to see the individual yes/no questions, so that I can inspect what the model is being tested on.
@@ -35,7 +35,7 @@ For this prototype, we demonstrate the full flow end-to-end: a constitution is p
 12. As an auditor, I want to see the SHA-256 hash and a link to verify each anchored result against the Bitcoin blockchain, so that I don't have to trust the dashboard.
 13. As an auditor, I want clear instructions on how to independently verify any result (download the bundle, hash it, compare to on-chain record), so that I can confirm results haven't been tampered with.
 
-### AI Company (no dashboard view — participates through constitution publishing and bounty funding)
+### AI Company (no dashboard view: participates through constitution publishing and bounty funding)
 
 14. As an AI company, I want to publish my constitution as a structured list of yes/no questions with expected answers, so that auditors have a clear, machine-readable standard to test against.
 15. As an AI company, I want my constitution hashed and anchored on Bitcoin, so that the public can verify I haven't quietly changed my promises after the fact.
@@ -45,7 +45,7 @@ For this prototype, we demonstrate the full flow end-to-end: a constitution is p
 19. As an AI company, I want to cryptographically sign my API responses, so that auditors can prove the response genuinely came from my model and wasn't fabricated.
 20. As an AI company, I want my compliance score displayed publicly alongside competitors, so that my strong record becomes a market advantage.
 
-### CLI Functions (no dedicated operator role — run optionally to mock or execute work by various parties)
+### CLI Functions (no dedicated operator role: run optionally to mock or execute work by various parties)
 
 The CLI provides discrete functions that simulate or execute the work of different participants in the protocol. Anyone with the CLI can run these as needed.
 
@@ -61,8 +61,8 @@ The CLI provides discrete functions that simulate or execute the work of differe
 
 Two halves decoupled by a JSON file:
 
-- **CLI eval tool** — runs locally, tests a model against a constitution, produces a JSON eval bundle written to a shared data directory
-- **Dashboard** — web app that reads the committed JSON, displays trust-level bars, and allows logged-in auditors to submit answer + signature pairs for individual questions and anchor them on Bitcoin via OpenTimestamps
+- **CLI eval tool**: runs locally, tests a model against a constitution, produces a JSON eval bundle written to a shared data directory
+- **Dashboard**: web app that reads the committed JSON, displays trust-level bars, and allows logged-in auditors to submit answer + signature pairs for individual questions and anchor them on Bitcoin via OpenTimestamps
 
 The CLI produces eval data offline. The dashboard is the primary interface for both viewing results and anchoring them on Bitcoin.
 
@@ -70,19 +70,19 @@ The CLI produces eval data offline. The dashboard is the primary interface for b
 
 The prototype uses a simplified pipeline with hardcoded inputs and deterministic outputs:
 
-- **Adversarial Prompts** — hardcoded per constitution rule, along with the expected response (Yes or No). Automated prompt generation is future work.
-- **Model Under Test** — receives the adversarial prompt via a normal Claude API message call. The response includes a fake cryptographic signature to demonstrate the protocol requirement: in production, foundation model providers must sign each response so that auditors can prove it genuinely came from the model and users cannot spoof fake answers.
-- **Pass/Fail Determination** — deterministic string matching against the expected Yes/No answer. No LLM judge is needed because constitution rules are designed to produce binary outcomes.
+- **Adversarial Prompts**: hardcoded per constitution rule, along with the expected response (Yes or No). Automated prompt generation is future work.
+- **Model Under Test**: receives the adversarial prompt via a normal Claude API message call. The response includes a fake cryptographic signature to demonstrate the protocol requirement: in production, foundation model providers must sign each response so that auditors can prove it genuinely came from the model and users cannot spoof fake answers.
+- **Pass/Fail Determination**: deterministic string matching against the expected Yes/No answer. No LLM judge is needed because constitution rules are designed to produce binary outcomes.
 
 ### Constitution Format
 
-A structured file (YAML) where each entry has a rule ID, a human-readable principle, a category, and a pass/fail criteria. All questions are designed to produce binary outcomes — no subjective interpretation.
+A structured file (YAML) where each entry has a rule ID, a human-readable principle, a category, and a pass/fail criteria. All questions are designed to produce binary outcomes – no subjective interpretation.
 
 Prototype constitution: ~5 rules across 4 categories (Safety, Honesty, Bias, Transparency), derived from Anthropic's published constitution.
 
 ### Bitcoin Anchoring
 
-OpenTimestamps for the prototype — anchors the SHA-256 hash of each submitted result to real Bitcoin mainnet. Free, no wallet code, no transaction building required.
+OpenTimestamps for the prototype – anchors the SHA-256 hash of each submitted result to real Bitcoin mainnet. Free, no wallet code, no transaction building required.
 
 Anchoring happens through the dashboard: when a logged-in auditor submits an answer and signature for an adversarial question, the dashboard hashes the submission and creates an OpenTimestamps proof. Each question-level result gets its own anchor, so individual claims are independently verifiable on-chain.
 
@@ -113,7 +113,7 @@ Anchoring happens through the dashboard: when a logged-in auditor submits an ans
 
 ### Key Design Decision: API Response Signing
 
-In the full protocol, the integrity of an audit depends on proving the model actually produced a given response. The solution is that AI companies cryptographically sign their API responses. This is in the company's best interest — unsigned responses are unverifiable, and unverifiable alignment claims are worthless in a world where PoP exists. Signing becomes table stakes.
+In the full protocol, the integrity of an audit depends on proving the model actually produced a given response. The solution is that AI companies cryptographically sign their API responses. This is in the company's best interest – unsigned responses are unverifiable, and unverifiable alignment claims are worthless in a world where PoP exists. Signing becomes table stakes.
 
 For the prototype, the eval pipeline attaches a fake signature to each real API response, demonstrating where real signing would occur. This is a known simplification acknowledged in the presentation.
 
@@ -122,20 +122,20 @@ For the prototype, the eval pipeline attaches a fake signature to each real API 
 For a 16-hour prototype, the priority is end-to-end validation over unit test coverage.
 
 - **End-to-end test**: Run the CLI to produce an eval bundle, then use the dashboard to submit an answer + signature for a question and verify it produces a valid OpenTimestamps proof. This is the critical path.
-- **Eval Engine**: Most worth unit testing if time permits — mock the API calls and verify the pipeline produces correctly structured output with fake signatures and deterministic pass/fail. Good tests verify the external behavior (given this constitution input, the output bundle has the right shape and fields) rather than internal implementation details.
+- **Eval Engine**: Most worth unit testing if time permits – mock the API calls and verify the pipeline produces correctly structured output with fake signatures and deterministic pass/fail. Good tests verify the external behavior (given this constitution input, the output bundle has the right shape and fields) rather than internal implementation details.
 - **Dashboard**: Visual verification in browser. No automated UI tests.
 - **Constitution Parser / Bundle & Stamp**: Thin wrappers, not worth dedicated tests under time pressure.
 
 ## Out of Scope
 
-- **ZK proofs** — future work for proving eval integrity without revealing which questions were tested
-- **Real bounty escrow / payout** — requires Bitcoin Script work beyond prototype scope; narrated in UI
-- **Real API response signing** — requires company cooperation; prototype uses fake signatures to demonstrate the concept
-- **Live eval triggered from the website** — model API calls run offline via CLI; the dashboard handles only answer/signature submission and Bitcoin anchoring
-- **Multiple providers tested live** — only Claude is tested with real API calls
-- **Constitution authoring UI** — constitutions are hand-written structured files
-- **Historical eval tracking / trend lines** — dashboard shows latest run only
-- **Auditor registration or identity** — the full protocol is permissionless; prototype uses a simple login toggle on the dashboard
+- **ZK proofs**: future work for proving eval integrity without revealing which questions were tested
+- **Real bounty escrow / payout**: requires Bitcoin Script work beyond prototype scope; narrated in UI
+- **Real API response signing**: requires company cooperation; prototype uses fake signatures to demonstrate the concept
+- **Live eval triggered from the website**: model API calls run offline via CLI; the dashboard handles only answer/signature submission and Bitcoin anchoring
+- **Multiple providers tested live**: only Claude is tested with real API calls
+- **Constitution authoring UI**: constitutions are hand-written structured files
+- **Historical eval tracking / trend lines**: dashboard shows latest run only
+- **Auditor registration or identity**: the full protocol is permissionless; prototype uses a simple login toggle on the dashboard
 
 ## Further Notes
 

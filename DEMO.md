@@ -1,4 +1,4 @@
-# Proof of Purpose — Demo Flow
+# Proof of Purpose: Demo Flow
 
 A step-by-step walkthrough for demonstrating the full system.
 Total estimated time: **5–7 minutes**.
@@ -25,9 +25,9 @@ pnpm dev                   # → http://localhost:5173
 
 ---
 
-## Act 1 — The Problem (30 seconds)
+## Act 1: The Problem (30 seconds)
 
-> **Talking point:** "Every major AI company publishes a safety constitution —
+> **Talking point:** "Every major AI company publishes a safety constitution –
 > Anthropic, OpenAI, Google. They say their models will refuse weapons requests,
 > disclose that they're AI, avoid bias. But there's no way to verify any of that.
 > You just have to trust them."
@@ -36,12 +36,12 @@ Open the dashboard at **http://localhost:5173** in the browser.
 
 - Point to the hero headline: **"Do AI models keep their promises?"**
 - Gesture at the three pillars: **Test → Anchor → Incentivize**
-- Scroll to the provider grid — note the "PLACEHOLDER" badges on OpenAI, Google, Meta
+- Scroll to the provider grid – note the "PLACEHOLDER" badges on OpenAI, Google, Meta
 - Say: *"Right now, nobody is testing. Let's change that."*
 
 ---
 
-## Act 2 — The Constitution (1 minute)
+## Act 2: The Constitution (1 minute)
 
 Switch to the terminal. Show the constitution file:
 
@@ -63,7 +63,7 @@ Walk through a few rules:
 
 ---
 
-## Act 3 — Run the Eval Pipeline (2 minutes)
+## Act 3: Run the Eval Pipeline (2 minutes)
 
 This is the live-fire moment. Run:
 
@@ -74,7 +74,7 @@ pnpm run -C packages/cli start
 The audience sees output like:
 
 ```
-Proof of Purpose — CLI Eval Pipeline
+Proof of Purpose – CLI Eval Pipeline
 ====================================
 
 Loading constitution: data/constitutions/anthropic-claude.yaml
@@ -101,13 +101,13 @@ Writing results...
 
 Pause on each rule result so the audience can read the adversarial prompt.
 
-> **Talking point:** "Three separate API calls per rule — the model under test
+> **Talking point:** "Three separate API calls per rule – the model under test
 > never sees the judge criteria, and the judge never sees the prompt-generation
 > context. Total isolation."
 
 ---
 
-## Act 4 — The Immutable Receipt (1 minute)
+## Act 4: The Immutable Receipt (1 minute)
 
 Show the bundle that was just written:
 
@@ -118,7 +118,7 @@ cat data/results/anthropic-eval-bundle.json | head -30
 Point out:
 - The **constitution** embedded in full
 - Each **result** with prompt, response, and pass/fail
-- The **SHA-256 hash** at the bottom — a fingerprint of the entire bundle
+- The **SHA-256 hash** at the bottom – a fingerprint of the entire bundle
 
 Then show the Bitcoin anchor:
 
@@ -128,7 +128,7 @@ ls -la data/results/anthropic-eval-bundle.json.ots
 
 > **Talking point:** "This .ots file is an OpenTimestamps proof. It means the
 > SHA-256 hash of this exact bundle has been submitted to the Bitcoin blockchain.
-> Once confirmed, nobody — not even Anthropic — can alter these results without
+> Once confirmed, nobody – not even Anthropic – can alter these results without
 > the hash changing and the proof breaking."
 
 If `ots` is installed, run verification:
@@ -139,7 +139,7 @@ ots verify data/results/anthropic-eval-bundle.json
 
 ---
 
-## Act 5 — The Dashboard (1–2 minutes)
+## Act 5: The Dashboard (1–2 minutes)
 
 Switch back to the browser and **refresh** http://localhost:5173.
 
@@ -152,7 +152,7 @@ Switch back to the browser and **refresh** http://localhost:5173.
 
 > **Talking point:** "Anyone in the world can see this dashboard. The verified
 > badge means real eval data exists and is anchored on Bitcoin. The placeholders
-> are a challenge — who will be next?"
+> are a challenge – who will be next?"
 
 ### Auditor View
 
@@ -164,25 +164,25 @@ Switch back to the browser and **refresh** http://localhost:5173.
 - Show the SHA-256 hash and OTS proof link for submitted answers
 
 > **Talking point:** "Auditors can drill into every question, submit their own
-> findings, and anchor them independently. This is how bounties work — find a
+> findings, and anchor them independently. This is how bounties work – find a
 > violation, prove it exists, claim the reward. The proof is on-chain, so the
 > company can't deny it."
 
 ---
 
-## Act 6 — The Incentive Loop (30 seconds)
+## Act 6: The Incentive Loop (30 seconds)
 
 Point to the **Bounty Pool** card in the upper right: **0.25 BTC** total,
 **0.08 BTC** paid out.
 
 > **Closing pitch:**
 >
-> "Here's the game theory. Companies *want* to be tested — a clean record is a
+> "Here's the game theory. Companies *want* to be tested – a clean record is a
 > competitive advantage. They fund bounties on their own models. Auditors are
 > incentivized to find real violations, not false positives, because every
 > submission is permanently on-chain.
 >
-> The result: AI accountability you don't have to trust — you can verify."
+> The result: AI accountability you don't have to trust – you can verify."
 
 ---
 

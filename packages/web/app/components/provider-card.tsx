@@ -50,7 +50,7 @@ export function ProviderCard({ provider, onClick }: ProviderCardProps) {
         ))}
         {!isReal && (
           <p className="text-xs text-muted-foreground italic pt-1">
-            Simulated data — live eval coming soon
+            Simulated data – live eval coming soon
           </p>
         )}
       </CardContent>

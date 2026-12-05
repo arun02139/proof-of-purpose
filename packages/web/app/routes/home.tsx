@@ -12,7 +12,7 @@ import { Shield, Link, Bitcoin, Award, LogIn, LogOut, Loader2 } from "lucide-rea
 
 export function meta() {
   return [
-    { title: "Proof-of-Purpose — AI Accountability Dashboard" },
+    { title: "Proof-of-Purpose – AI Accountability Dashboard" },
     {
       name: "description",
       content:
@@ -91,7 +91,7 @@ function Dashboard() {
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
             AI companies publish safety constitutions, but nobody can verify
             compliance. Proof of Purpose tests models against their own rules
-            and anchors every result on Bitcoin — creating a permanent,
+            and anchors every result on Bitcoin – creating a permanent,
             tamper-proof accountability record.
           </p>
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -138,7 +138,7 @@ function Dashboard() {
               <div>
                 <p className="font-semibold">Incentivize</p>
                 <p className="text-sm text-muted-foreground">
-                  Companies fund bounties on their own models — a clean record
+                  Companies fund bounties on their own models – a clean record
                   becomes a competitive advantage.
                 </p>
               </div>
@@ -220,7 +220,7 @@ function Dashboard() {
               <p className="text-sm text-muted-foreground max-w-2xl">
                 Every eval result is hashed and anchored to the Bitcoin
                 blockchain via OpenTimestamps. Once confirmed, these records
-                cannot be altered, deleted, or disputed by any party — including
+                cannot be altered, deleted, or disputed by any party – including
                 the AI company. Download any bundle, compute its SHA-256 hash,
                 and verify it against the on-chain timestamp yourself.
               </p>
