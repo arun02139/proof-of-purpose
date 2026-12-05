@@ -26,7 +26,7 @@ REPO="$(gh repo view --json nameWithOwner -q .nameWithOwner 2>/dev/null \
 
 grep -rnoE 'https?://[^ )>"`]+' \
   --include='*.md' --include='*.yaml' --include='*.yml' \
-  --include='*.js' --include='*.mjs' --include='*.ts' --include='*.html' . \
+  --include='*.js' --include='*.mjs' --include='*.ts' --include='*.tsx' --include='*.html' . \
   | grep -v 'localhost\|127\.0\.0\.1\|vendor/\|playground/\|node_modules/\|\.claude/\|\.sandcastle/\|\.github/workflows/' \
   | grep -v '^\(\./\)\?\.github/PAT-GUARD-SNIPPET\.md:' \
   | sed -E 's/[].,;:)]+$//' \
@@ -113,6 +113,8 @@ load-bearing and were both got wrong first time round:
   cited in: packages/server/src/app.test.ts
 - <https://finney.calendar.eternitywall.com>
   cited in: packages/server/src/ots.test.ts, packages/server/test/fixtures.ts
+- <https://mempool.space/mempool-block/0>
+  cited in: packages/web/app/components/questions-view.tsx
 - <https://nodejs.org/>
   cited in: README.md
 - <https://opentimestamps.org>
@@ -127,5 +129,7 @@ load-bearing and were both got wrong first time round:
   cited in: README.md
 - <https://proof-of-purpose.arun02139.workers.dev>
   cited in: CLAUDE.md, README.md
+- <https://www.anthropic.com/constitution>
+  cited in: packages/web/app/components/model-view.tsx
 - <https://www.anthropic.com/research/claudes-constitution>
   cited in: README.md

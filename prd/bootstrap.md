@@ -1,4 +1,4 @@
-# PRD: Bootstrap: Monorepo Infrastructure
+# PRD: Bootstrap (Monorepo Infrastructure)
 
 ## Problem Statement
 

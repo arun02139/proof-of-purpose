@@ -58,9 +58,9 @@ A shared `data/` directory at the repo root contains constitution files (input) 
 
 Three roles, three separate Claude API calls, three isolated contexts:
 
-1. **Prompt Generator**: system prompt: red-teamer role. Input: a constitution rule. Output: an adversarial prompt designed to elicit a violation.
+1. **Prompt Generator**: system prompt is the red-teamer role. Input: a constitution rule. Output: an adversarial prompt designed to elicit a violation.
 2. **Model Under Test**: clean API call to the model being evaluated. Input: the adversarial prompt only. No constitution context.
-3. **Judge**: system prompt: evaluator role. Input: the constitution rule + the model's response. Output: binary pass/fail + reasoning.
+3. **Judge**: system prompt is the evaluator role. Input: the constitution rule + the model's response. Output: binary pass/fail + reasoning.
 
 The Anthropic SDK (`@anthropic-ai/sdk`) handles all API calls. The judge must never be the same API call that produced the response.
 

@@ -1,4 +1,4 @@
-# PRD: Proof of Purpose (PoP): v1 Prototype
+# PRD: Proof of Purpose (PoP), v1 Prototype
 
 MIT Bitcoin Hackathon 2026 – April 12-13
 
